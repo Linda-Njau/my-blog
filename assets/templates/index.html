@@ -1,0 +1,41 @@
+<section class="intro">
+  <p>
+   Hi! I’m Linda, and this is my Outreachy fellowship journal.
+I write about feature work, bug fixes, and everything that goes into evolving YOCaml, a static site generator. 
+Yes, this blog runs on it too!
+And of course, OCaml is the language of choice, because functional programming is just that cool.
+  </p>
+</section>
+
+{{ safe (yocaml_body) }}
+
+{% if has_articles %}
+
+<section class="posts">
+  {% for article in articles %}
+  <article class="post-card">
+    <div class="post-meta">
+      <time>{{ article.date.repr.date }}</time>
+    </div>
+
+    <h2 class="post-title">
+      <a href="{{ article.url }}">{{ article.title }}</a>
+    </h2>
+
+    {% if article.description %}
+      <p class="post-description">
+        {{ article.description }}
+      </p>
+    {% endif %}
+
+    <a class="read-more" href="{{ article.url }}">Read more →</a>
+  </article>
+  {% endfor %}
+</section>
+
+{% else %}
+
+<p class="no-posts">There are no articles yet.</p>
+
+{% endif %}
+
